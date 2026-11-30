@@ -27,7 +27,9 @@ CampusCare — система обліку звернень щодо неспр�
 - [AI: початкова ER-чернетка](ai/first-er-draft.md)
 - [AI: аудит початкової чернетки](ai/model-check.md)
 - [ADR 0001: рішення щодо моделі CampusCare](adr/0001-campuscare-domain-model.md)
-
+- [Матеріали до захисту](DEFENSE.md)
+- [AI: фінальна перевірка ER-моделі](ai/final-model-check.md)
+  
 ## Перегляд і відтворення ER-діаграми
 
 SVG-файл можна відкрити безпосередньо в GitHub, щоб переглянути готову діаграму.
