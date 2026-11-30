@@ -26,6 +26,7 @@ CampusCare — система обліку звернень щодо неспр�
 - [AI: аналіз предметної області](ai/domain-analysis.md)
 - [AI: початкова ER-чернетка](ai/first-er-draft.md)
 - [AI: аудит початкової чернетки](ai/model-check.md)
+- [ADR 0001: рішення щодо моделі CampusCare](adr/0001-campuscare-domain-model.md)
 
 ## Перегляд і відтворення ER-діаграми
 
