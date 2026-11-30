@@ -11,8 +11,9 @@ CampusCare описує облік звернень щодо несправно�
 ## Матеріали
 
 - [Специфікація вимог та межі системи](spec.md)
-- [Діаграма прецедентів — вихідний PlantUML-код](diagrams/use-case-diagram.puml)
-- [Gherkin-сценарії UC-01](gherkin/use-case-01.feature)
+- [Діаграма прецедентів — перегляд на GitHub](diagrams/UC.md)
+- [Вихідний код діаграми PlantUML](diagrams/use-case-diagram.puml)
+- [Gherkin-сценарії UC-01](scenarios/UC-01-submit-request.md)
 
 ## Принципи моделювання
 
