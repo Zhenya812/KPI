@@ -1,0 +1,61 @@
+erDiagram
+    OrgUnit ||--o{ StaffMember : includes
+    OrgUnit ||--o{ Equipment : accounts_for
+    StaffMember ||--o{ ServiceCase : reports
+    Equipment ||--o{ ServiceCase : concerns
+    SupportAgent o|--o{ ServiceCase : assigned_to
+    ServiceCase ||--o{ ServiceLog : has
+    SupportAgent ||--o{ ServiceLog : writes
+
+    OrgUnit {
+        string unit_code
+        string name
+        string unit_type
+        string building
+        string contact_email
+    }
+
+    StaffMember {
+        string staff_code
+        string full_name
+        string work_email
+        string position
+    }
+
+    Equipment {
+        string inventory_tag
+        string name
+        string category
+        string manufacturer
+        string model
+        string serial_number
+        string condition
+        string location_note
+    }
+
+    ServiceCase {
+        string case_no
+        string subject
+        text description
+        string priority
+        string status
+        datetime reported_at
+        datetime closed_at
+    }
+
+    SupportAgent {
+        string agent_code
+        string full_name
+        string work_email
+        string specialization
+        string availability
+    }
+
+    ServiceLog {
+        string log_no
+        datetime logged_at
+        string action_type
+        text details
+        int time_spent_minutes
+        string result
+    }
