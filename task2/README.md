@@ -17,6 +17,7 @@ CampusCare описує облік звернень щодо несправно�
 - [Gherkin-сценарії UC-01](scenarios/UC-01-submit-request.md)
 - [Функціональні вимоги EARS](requirements/functional.md)
 - [Нефункціональні вимоги NFR](requirements/non-functional.md)
+- [Матриця трасування вимог](traceability.md)
 
 ## Принципи моделювання
 
