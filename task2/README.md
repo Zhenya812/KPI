@@ -18,6 +18,7 @@ CampusCare описує облік звернень щодо несправно�
 - [Функціональні вимоги EARS](requirements/functional.md)
 - [Нефункціональні вимоги NFR](requirements/non-functional.md)
 - [Матриця трасування вимог](traceability.md)
+- [ADR 0001 — ключові рішення Use Cases](adr/0001-use-case-decisions.md)
 
 ## Принципи моделювання
 
