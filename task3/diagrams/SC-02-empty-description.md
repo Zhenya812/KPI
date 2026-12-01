@@ -43,7 +43,7 @@ sequenceDiagram
         RequestUI-->>StaffMember: keepSubmissionFormOpen()
     end
 
-    Note over RequestService: EquipmentRepository і ServiceCaseRepository не викликаються; ServiceCase не створюється
+    Note over RequestService,RequestUI: Репозиторії не викликаються, ServiceCase не створюється
 
     deactivate RequestService
     deactivate RequestUI
