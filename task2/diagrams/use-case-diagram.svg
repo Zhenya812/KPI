@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+<title id="title">Use Case-діаграма CampusCare</title>
+<desc id="desc">Діаграма акторів Працівник-заявник та Технічний спеціаліст, узагальнених актором Користувач CampusCare, і семи прецедентів усередині системи CampusCare. Показано зв'язки include та extend.</desc>
+<defs>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+    <path d="M1,1 L11,6 L1,11" fill="white" stroke="#222" stroke-width="1.2"/>
+  </marker>
+  <marker id="triangle" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto" markerUnits="userSpaceOnUse">
+    <path d="M1,1 L16,9 L1,17 Z" fill="white" stroke="#222" stroke-width="1.5"/>
+  </marker>
+  <style>
+    .heading{font:700 27px Arial,sans-serif;fill:#111}
+    .boundary{fill:#fff;stroke:#222;stroke-width:2}
+    .ellipse{fill:#fff;stroke:#222;stroke-width:2}
+    .uc{font:600 19px Arial,sans-serif;fill:#111;text-anchor:middle}
+    .id{font:700 16px Arial,sans-serif;fill:#333;text-anchor:middle}
+    .actor-line{fill:none;stroke:#222;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+    .actor-label{font:17px Arial,sans-serif;fill:#111;text-anchor:middle}
+    .relation{fill:none;stroke:#222;stroke-width:2;stroke-dasharray:8 7;marker-end:url(#arrow)}
+    .relation-label{font:italic 17px Arial,sans-serif;fill:#222}
+    .generalization{fill:none;stroke:#222;stroke-width:2;marker-end:url(#triangle)}
+    .association{fill:none;stroke:#333;stroke-width:1.6}
+  </style>
+</defs>
+<rect x="0" y="0" width="1600" height="980" fill="#fff"/>
+<text x="800" y="45" class="heading" text-anchor="middle">Use Case-діаграма CampusCare</text>
+
+<!-- System boundary -->
+<rect x="445" y="90" width="1110" height="820" rx="8" class="boundary"/>
+<text x="1000" y="130" class="heading" text-anchor="middle">CampusCare</text>
+
+<!-- Actor associations, behind nodes -->
+<path d="M150 255 L150 295 L455 295 L455 225 L550 225" class="association"/>
+<path d="M150 255 L150 330 L480 330 L480 165 L950 165" class="association"/>
+<path d="M150 255 L150 370 L500 370 L550 390" class="association"/>
+<path d="M300 255 L300 500 L455 500 L455 565 L550 565" class="association"/>
+<path d="M300 255 L300 610 L480 610 L950 590" class="association"/>
+<path d="M300 255 L300 720 L1240 720 L1240 790 L1260 790" class="association"/>
+<path d="M225 550 L225 390 L950 390" class="association"/>
+
+<!-- Generalization: specialized actors point to generalized actor -->
+<path d="M150 255 L150 360 L225 435" class="generalization"/>
+<path d="M300 255 L300 360 L225 435" class="generalization"/>
+
+<!-- Use cases -->
+<ellipse cx="700" cy="225" rx="150" ry="62" class="ellipse"/>
+<text x="700" y="211" class="id">UC-01</text>
+<text x="700" y="237" class="uc">Подати звернення про</text>
+<text x="700" y="260" class="uc">несправність обладнання</text>
+
+<ellipse cx="1100" cy="165" rx="150" ry="58" class="ellipse"/>
+<text x="1100" y="153" class="id">UC-02</text>
+<text x="1100" y="180" class="uc">Переглянути власні звернення</text>
+
+<ellipse cx="1100" cy="390" rx="150" ry="62" class="ellipse"/>
+<text x="1100" y="376" class="id">UC-03</text>
+<text x="1100" y="403" class="uc">Переглянути картку</text>
+<text x="1100" y="426" class="uc">звернення</text>
+
+<ellipse cx="700" cy="565" rx="150" ry="60" class="ellipse"/>
+<text x="700" y="552" class="id">UC-04</text>
+<text x="700" y="580" class="uc">Переглянути чергу звернень</text>
+
+<ellipse cx="1100" cy="590" rx="150" ry="62" class="ellipse"/>
+<text x="1100" y="576" class="id">UC-05</text>
+<text x="1100" y="603" class="uc">Опрацювати призначене</text>
+<text x="1100" y="626" class="uc">звернення</text>
+
+<ellipse cx="1400" cy="790" rx="140" ry="62" class="ellipse"/>
+<text x="1400" y="775" class="id">UC-06</text>
+<text x="1400" y="802" class="uc">Додати запис про</text>
+<text x="1400" y="825" class="uc">виконану роботу</text>
+
+<ellipse cx="700" cy="390" rx="150" ry="62" class="ellipse"/>
+<text x="700" y="376" class="id">UC-07</text>
+<text x="700" y="403" class="uc">Знайти одиницю</text>
+<text x="700" y="426" class="uc">обладнання</text>
+
+<!-- Include / extend relations -->
+<path d="M700 287 L700 326" class="relation"/>
+<text x="720" y="312" class="relation-label">«include»</text>
+
+<path d="M1100 528 L1100 454" class="relation"/>
+<text x="1120" y="496" class="relation-label">«include»</text>
+
+<path d="M1260 770 L1240 770 L1240 675 L1210 640" class="relation"/>
+<text x="1260" y="704" class="relation-label">«extend»</text>
+
+<!-- Actors -->
+<g transform="translate(150 190)">
+  <circle cx="0" cy="-28" r="17" class="actor-line"/>
+  <path d="M0 -11 L0 38 M-28 8 L28 8 M0 38 L-24 72 M0 38 L24 72" class="actor-line"/>
+  <text x="0" y="100" class="actor-label">Працівник-заявник</text>
+  <text x="0" y="123" class="actor-label">(StaffMember)</text>
+</g>
+<g transform="translate(300 190)">
+  <circle cx="0" cy="-28" r="17" class="actor-line"/>
+  <path d="M0 -11 L0 38 M-28 8 L28 8 M0 38 L-24 72 M0 38 L24 72" class="actor-line"/>
+  <text x="0" y="100" class="actor-label">Технічний спеціаліст</text>
+  <text x="0" y="123" class="actor-label">(SupportAgent)</text>
+</g>
+<g transform="translate(225 485)">
+  <circle cx="0" cy="-28" r="17" class="actor-line"/>
+  <path d="M0 -11 L0 38 M-28 8 L28 8 M0 38 L-24 72 M0 38 L24 72" class="actor-line"/>
+  <text x="0" y="100" class="actor-label">Користувач CampusCare</text>
+</g>
+
+<!-- Legend -->
+<path d="M510 865 L600 865" class="relation"/>
+<text x="615" y="871" class="relation-label">include / extend</text>
+<path d="M835 865 L925 865" class="generalization"/>
+<text x="940" y="871" class="relation-label">узагальнення актора</text>
+</svg>
