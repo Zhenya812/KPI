@@ -48,12 +48,12 @@ sequenceDiagram
     RequestService->>ServiceCaseRepository: createServiceCase(staffMemberId, equipmentId, subject, description, priority)
     activate ServiceCaseRepository
     ServiceCaseRepository->>ServiceCaseRepository: saveServiceCase(status = "New")
-    ServiceCaseRepository-->>RequestService: serviceCaseCreated(caseNo, reportedAt)
+    ServiceCaseRepository-->>RequestService: serviceCaseCreated(caseNo, reported_at)
     deactivate ServiceCaseRepository
 
     Note over RequestService,ServiceCaseRepository: Новий ServiceCase не має призначеного SupportAgent і записів ServiceLog
 
-    RequestService-->>RequestUI: requestCreated(caseNo, status = "New", reportedAt)
+    RequestService-->>RequestUI: requestCreated(caseNo, status = "New", reported_at)
     deactivate RequestService
 
     RequestUI-->>StaffMember: showSubmissionConfirmation(caseNo)
