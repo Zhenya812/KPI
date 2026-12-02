@@ -32,16 +32,12 @@ sequenceDiagram
     RequestUI->>RequestService: submitRequest(staffMemberId, requestData)
     activate RequestService
 
-    alt Subject is empty
+    opt Subject is empty
         RequestService->>RequestService: validateSubject("")
         RequestService-->>RequestService: validationFailed("SUBJECT_REQUIRED")
         RequestService-->>RequestUI: requestRejected("SUBJECT_REQUIRED")
         RequestUI-->>StaffMember: showSubjectRequiredError()
         RequestUI-->>StaffMember: keepSubmissionFormOpen()
-    else Subject is provided
-        RequestService->>RequestService: validateSubject(subject)
-        RequestService-->>RequestService: subjectIsValid
-        Note over RequestService: Подальші перевірки та пошук обладнання не деталізуються в SC-04
     end
 
     Note over RequestService,RequestUI: Репозиторії не викликаються, ServiceCase не створюється
@@ -71,8 +67,8 @@ sequenceDiagram
 
 ## Пояснення елементів діаграми
 
-- Фрагмент **alt** розділяє результати перевірки: тема порожня або тема заповнена.
+- Фрагмент **opt** показує необов'язкову гілку, яка виконується, коли тема порожня.
 - У гілці UC01-S04 сервіс повертає SUBJECT_REQUIRED, а інтерфейс показує повідомлення та залишає форму відкритою.
 - Пунктирні стрілки позначають return-повідомлення з результатами перевірки та відмови.
 - Activation bars RequestUI і RequestService охоплюють умовний фрагмент повністю.
-- Пошук обладнання й збереження звернення не входять до цього сценарію; успішний шлях наведено в [SC-01](SC-01-success.md).
+- Пошук обладнання й збереження звернення не входять до цього сценарію; успішний шлях наведено в [SC-01](SC-01-success.md).    
