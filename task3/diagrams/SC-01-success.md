@@ -41,13 +41,11 @@ sequenceDiagram
 
     RequestService->>EquipmentRepository: findByInventoryTag("INV-2048")
     activate EquipmentRepository
-    EquipmentRepository->>EquipmentRepository: findEquipment()
     EquipmentRepository-->>RequestService: equipmentFound(equipmentId)
     deactivate EquipmentRepository
 
     RequestService->>ServiceCaseRepository: createServiceCase(staffMemberId, equipmentId, subject, description, priority)
     activate ServiceCaseRepository
-    ServiceCaseRepository->>ServiceCaseRepository: saveServiceCase(status = "New")
     ServiceCaseRepository-->>RequestService: serviceCaseCreated(caseNo, reported_at)
     deactivate ServiceCaseRepository
 
