@@ -41,13 +41,11 @@ sequenceDiagram
     activate EquipmentRepository
 
     alt Equipment is not registered
-        EquipmentRepository->>EquipmentRepository: findEquipmentByInventoryTag()
         EquipmentRepository-->>RequestService: equipmentNotFound()
         RequestService-->>RequestUI: requestRejected("EQUIPMENT_NOT_FOUND")
         RequestUI-->>StaffMember: showEquipmentNotFoundError()
         RequestUI-->>StaffMember: suggestRegisteredEquipment()
     else Equipment is registered
-        EquipmentRepository->>EquipmentRepository: findEquipmentByInventoryTag()
         EquipmentRepository-->>RequestService: equipmentFound(equipmentId)
         Note over RequestService: Продовження успішного сценарію показано в SC-01
     end
