@@ -1,0 +1,111 @@
+@startuml
+title Компонентна діаграма CampusCare
+left to right direction
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultTextAlignment center
+skinparam ArrowColor #333333
+skinparam ComponentBorderColor #333333
+skinparam PackageBorderColor #555555
+skinparam PackageFontStyle bold
+
+actor "Працівник-заявник\n(StaffMember)" as Staff
+actor "Технічний спеціаліст\n(SupportAgent)" as Agent
+
+package "CampusCare — межа системи" {
+
+  package "UI" {
+    component "CampusCare UI" as UI
+  }
+
+  package "API / Backend" {
+    component "CampusCare API" as API
+  }
+
+  package "Application Services" {
+    component "RequestService" as Request
+    component "EquipmentService" as Equipment
+    component "ServiceCaseService" as Cases
+    component "ServiceLogService" as Logs
+  }
+
+  package "Data Access" {
+    component "EquipmentRepository" as EquipmentRepo
+    component "ServiceCaseRepository" as CasesRepo
+    component "ServiceLogRepository" as LogsRepo
+    component "StaffMemberRepository" as StaffRepo
+    component "SupportAgentRepository" as AgentRepo
+  }
+
+  database "CampusCare Database" as DB
+
+  ' Provided interfaces
+  interface "IRequestAPI" as IRequestAPI
+  interface "IRequestOperations" as IRequestOperations
+  interface "IEquipmentQueries" as IEquipmentQueries
+  interface "IServiceCaseQueries" as IServiceCaseQueries
+  interface "IServiceLogOperations" as IServiceLogOperations
+  interface "IEquipmentStore" as IEquipmentStore
+  interface "IServiceCaseStore" as IServiceCaseStore
+  interface "IServiceLogStore" as IServiceLogStore
+  interface "IStaffMemberStore" as IStaffMemberStore
+  interface "ISupportAgentStore" as ISupportAgentStore
+
+  ' Components provide their interfaces
+  API - IRequestAPI
+  Request - IRequestOperations
+  Equipment - IEquipmentQueries
+  Cases - IServiceCaseQueries
+  Logs - IServiceLogOperations
+  EquipmentRepo - IEquipmentStore
+  CasesRepo - IServiceCaseStore
+  LogsRepo - IServiceLogStore
+  StaffRepo - IStaffMemberStore
+  AgentRepo - ISupportAgentStore
+
+  ' Required interfaces / dependencies
+  UI ..> IRequestAPI : requires
+  API ..> IRequestOperations : requires
+  API ..> IEquipmentQueries : requires
+  API ..> IServiceCaseQueries : requires
+  API ..> IServiceLogOperations : requires
+
+  Request ..> IEquipmentStore : requires
+  Request ..> IServiceCaseStore : requires
+  Request ..> IStaffMemberStore : requires
+
+  Equipment ..> IEquipmentStore : requires
+  Cases ..> IServiceCaseStore : requires
+  Cases ..> IServiceLogStore : requires
+  Cases ..> IStaffMemberStore : requires
+  Cases ..> ISupportAgentStore : requires
+  Logs ..> IServiceLogStore : requires
+  Logs ..> ISupportAgentStore : requires
+
+  ' Repositories access the logical database
+  EquipmentRepo ..> DB : reads Equipment, OrgUnit
+  CasesRepo ..> DB : reads / creates ServiceCase
+  LogsRepo ..> DB : reads / creates ServiceLog
+  StaffRepo ..> DB : reads StaffMember
+  AgentRepo ..> DB : reads SupportAgent
+}
+
+' External actors communicate only with the UI
+Staff --> UI
+Agent --> UI
+
+note bottom of DB
+  Сховище містить сутності:
+  OrgUnit, StaffMember, Equipment,
+  ServiceCase, SupportAgent, ServiceLog.
+end note
+
+legend bottom
+  --  компонент надає інтерфейс
+  ..> requires — компонент потребує інтерфейс / залежить від компонента
+  Усі компоненти всередині рамки належать CampusCare.
+  Зовнішні платформи не додані: інтеграції не визначені вимогами.
+endlegend
+@enduml
