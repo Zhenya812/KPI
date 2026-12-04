@@ -69,10 +69,21 @@ package "CampusCare — межа системи" {
   UI ..> IRequestAPI : requires
   API ..> IRequestOperations : requires
   API ..> IEquipmentQueries : requires
+  note right of API
+    Внутрішній шар між UI
+    та прикладними сервісами.
+    Не додає нових UC.
+  end note
   API ..> IServiceCaseQueries : requires
   API ..> IServiceLogOperations : requires
 
-  Request ..> IEquipmentStore : requires
+  Request ..> IEquipmentStore : requires (UC-01)
+  note right of Request
+    Для UC-01 RequestService
+    звертається до EquipmentRepository
+    напряму через IEquipmentStore.
+    IEquipmentQueries тут не використовується.
+  end note
   Request ..> IServiceCaseStore : requires
   Request ..> IStaffMemberStore : requires
 
