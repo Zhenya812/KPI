@@ -49,7 +49,7 @@ CampusCare API залишено окремим логічним компонен
 | CampusCare UI | UI | Надає екрани подання звернення, пошуку обладнання, перегляду власних звернень, картки, черги та опрацювання звернень. |
 | CampusCare API | API / Backend | Приймає запити UI, передає їх відповідним сервісам і повертає результати та повідомлення про помилки. |
 | RequestService | Application Services | Реалізує UC-01: перевіряє тему, опис і пріоритет, координує пошук обладнання та створення ServiceCase. |
-| EquipmentService | Application Services | Забезпечує пошук і читання зареєстрованого обладнання для UC-07 та UC-01. |
+| EquipmentService | Application Services | Забезпечує пошук і читання зареєстрованого обладнання для UC-07. У UC-01 RequestService звертається до EquipmentRepository безпосередньо через IEquipmentStore. |
 | ServiceCaseService | Application Services | Забезпечує перегляд власних звернень, карток, черги та опрацювання звернень за UC-02–UC-05. |
 | ServiceLogService | Application Services | Реалізує додавання запису про виконану роботу за UC-06. |
 | EquipmentRepository | Data Access | Читає дані Equipment та пов'язаного OrgUnit. |
