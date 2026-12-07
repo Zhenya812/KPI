@@ -18,6 +18,12 @@ package "CampusCare — межа системи" {
 
   package "UI" {
     component "CampusCare UI" as UI
+    note right of UI
+      Спільний інтерфейс для StaffMember
+      і SupportAgent; доступні екрани
+      та дії залежать від ролі.
+      UI не є механізмом захисту даних.
+    end note
   }
 
   package "API / Backend" {
@@ -28,6 +34,12 @@ package "CampusCare — межа системи" {
     component "RequestService" as Request
     component "EquipmentService" as Equipment
     component "ServiceCaseService" as Cases
+    note right of Cases
+      Перевіряє доступ до конкретного
+      звернення: StaffMember — лише
+      власні звернення; SupportAgent —
+      опрацювання лише призначених.
+    end note
     component "ServiceLogService" as Logs
   }
 
@@ -73,6 +85,10 @@ package "CampusCare — межа системи" {
     Внутрішній шар між UI
     та прикладними сервісами.
     Не додає нових UC.
+    Перевіряє доступність операції
+    відповідно до ролі користувача.
+    Механізм автентифікації та отримання
+    довіреного контексту не визначений.
   end note
   API ..> IServiceCaseQueries : requires
   API ..> IServiceLogOperations : requires
