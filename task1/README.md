@@ -21,7 +21,7 @@ CampusCare — система обліку звернень щодо неспр�
 ## Матеріали
 
 - [Специфікація предметної області](spec.md)
- [Джерело ER-моделі у Mermaid](diagrams/campuscare-er-map.mmd)
+- [Джерело ER-моделі у Mermaid](diagrams/campuscare-er-map.mmd)
 - [ER-діаграма у форматі SVG](diagrams/campuscare-er-map.svg)
 - [AI: аналіз предметної області](ai/domain-analysis.md)
 - [AI: початкова ER-чернетка](ai/first-er-draft.md)
