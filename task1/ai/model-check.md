@@ -49,7 +49,7 @@
 
 - Специфікацію оновлено: [коміт 1b21c39](https://github.com/Zhenya812/KPI/commit/1b21c39c1fc98a8d19f3227c53a353e93501e63f).
 - Mermaid-модель створено за оновленою специфікацією: [коміт ef102d0](https://github.com/Zhenya812/KPI/commit/ef102d008da064d323dba50ade8a3f18fd25c386).
-- SVG-діаграму додано окремо: [коміт a42f439](https://github.com/Zhenya812/KPI/commit/a42f4395ad6d212805fa58d084ee948cc81a5348).
+- Після перевірки початковий рендер замінено на SVG-рендер, експортований безпосередньо з Mermaid Live, у [коміті f712b0f](https://github.com/Zhenya812/KPI/commit/f712b0f77b1b93884226fe7432f5c37b61cd8611)..
 
 ## Статус
 
