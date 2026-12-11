@@ -23,10 +23,10 @@
 <path d="M200 220 L260 220 L260 430 L610 430" class="association"/>
 
 <path d="M200 760 L250 760 L250 650 L610 650" class="association"/>
-<path d="M200 760 L320 760 L320 650 L1050 650" class="association"/>
+<path d="M200 760 L250 760 L250 740 L1000 740 L1000 650 L1050 650" class="association"/>
 <path d="M200 760 L380 760 L380 840 L1260 840" class="association"/>
 
-<path d="M200 500 L400 500 L400 400 L1050 400" class="association"/>
+<path d="M200 500 L250 500 L250 340 L1000 340 L1000 400 L1050 400" class="association"/>
 
 <!-- Generalization: specialized actors point to the generalized actor -->
 <path d="M145 215 L90 215 L90 455 L145 485" class="generalization"/>
