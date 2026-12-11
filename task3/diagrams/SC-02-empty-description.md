@@ -32,7 +32,7 @@ sequenceDiagram
     RequestUI->>RequestService: submitRequest(staffMemberId, requestData)
     activate RequestService
 
-RequestService->>RequestService: validateSubject(subject)
+    RequestService->>RequestService: validateSubject(subject)
     RequestService-->>RequestService: subjectIsValid
 
     RequestService->>RequestService: validateDescription(description)
