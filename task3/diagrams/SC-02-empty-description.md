@@ -32,12 +32,13 @@ sequenceDiagram
     RequestUI->>RequestService: submitRequest(staffMemberId, requestData)
     activate RequestService
 
-    RequestService->>RequestService: validateSubject(subject)
+RequestService->>RequestService: validateSubject(subject)
     RequestService-->>RequestService: subjectIsValid
 
+    RequestService->>RequestService: validateDescription(description)
+    RequestService-->>RequestService: descriptionIsEmpty
+
     opt Description is empty
-        RequestService->>RequestService: validateDescription("")
-        RequestService-->>RequestService: validationFailed("DESCRIPTION_REQUIRED")
         RequestService-->>RequestUI: requestRejected("DESCRIPTION_REQUIRED")
         RequestUI-->>StaffMember: showDescriptionRequiredError()
         RequestUI-->>StaffMember: keepSubmissionFormOpen()
