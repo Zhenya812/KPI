@@ -32,9 +32,10 @@ sequenceDiagram
     RequestUI->>RequestService: submitRequest(staffMemberId, requestData)
     activate RequestService
 
+    RequestService->>RequestService: validateSubject(subject)
+    RequestService-->>RequestService: subjectIsEmpty
+
     opt Subject is empty
-        RequestService->>RequestService: validateSubject("")
-        RequestService-->>RequestService: validationFailed("SUBJECT_REQUIRED")
         RequestService-->>RequestUI: requestRejected("SUBJECT_REQUIRED")
         RequestUI-->>StaffMember: showSubjectRequiredError()
         RequestUI-->>StaffMember: keepSubmissionFormOpen()
