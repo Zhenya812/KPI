@@ -14,7 +14,7 @@
 
 3. **Зайві виклики репозиторіїв.** Непотрібні повідомлення прибрано зі SC-01 та SC-03. [SC-01 — коміт 2de5991](https://github.com/Zhenya812/KPI/commit/2de5991a7115fc72b5c01f9645aa32b130b22f55), [SC-03 — коміт 4641720](https://github.com/Zhenya812/KPI/commit/4641720621ef5dce73c761280a5a0993f4476c50).
 
-4. **Порядок перевірки даних.** У SC-02 перевірку опису перенесено перед `opt` ([коміт de30792](https://github.com/Zhenya812/KPI/commit/de30792dd90aa8af088fb25ce4201a2450fb4451)). У SC-04 так само виправлено порядок перевірки теми ([коміт 8c70f78](https://github.com/Zhenya812/KPI/commit/8c70f78f64eba3b45d1689cda9b3c660e96410df). Додаткове виправлення SC-02 зафіксовано в [коміті 3e097fe](https://github.com/Zhenya812/KPI/commit/3e097fe2c69767a160f3ce625196c31bc8bd5161).
+4. **Порядок перевірки даних.** У SC-02 перевірку опису перенесено перед `opt` ([коміт de30792](https://github.com/Zhenya812/KPI/commit/de30792dd90aa8af088fb25ce4201a2450fb4451)). У SC-04 так само виправлено порядок перевірки теми ([коміт 8c70f78](https://github.com/Zhenya812/KPI/commit/8c70f78f64eba3b45d1689cda9b3c660e96410df)). Додаткове виправлення SC-02 зафіксовано в [коміті 3e097fe](https://github.com/Zhenya812/KPI/commit/3e097fe2c69767a160f3ce625196c31bc8bd5161).
 
 Оновлення специфікації зафіксовано в [коміті 814d154](https://github.com/Zhenya812/KPI/commit/814d15479e8e032502a920728760aff26ede8bf4). Детальні результати наведено в [Review 01](ai/review-01.md).
 
