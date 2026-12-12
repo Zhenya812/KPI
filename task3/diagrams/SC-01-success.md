@@ -1,3 +1,4 @@
+
 # Sequence Diagram — SC-01: Успішне подання звернення
 
 ## Призначення
@@ -8,7 +9,7 @@
 
 - **StaffMember** — працівник-заявник, який вибирає обладнання та надсилає звернення.
 - **RequestUI** — приймає дані форми та показує результат подання.
-- **RequestService** — координує перевірку введених даних, пошук обладнання та створення звернення.
+- **RequestService** — перевіряє дані, паралельно готує дані звернення та координує його створення.
 - **EquipmentRepository** — знаходить зареєстровану одиницю обладнання за інвентарним номером.
 - **ServiceCaseRepository** — зберігає нове звернення та повертає результат збереження.
 
@@ -39,12 +40,17 @@ sequenceDiagram
         RequestService-->>RequestService: fieldIsValid
     end
 
-    RequestService->>EquipmentRepository: findByInventoryTag("INV-2048")
-    activate EquipmentRepository
-    EquipmentRepository-->>RequestService: equipmentFound(equipmentId)
-    deactivate EquipmentRepository
+    par Підготовка даних звернення
+        RequestService->>RequestService: prepareRequestData(staffMemberId, subject, description, priority)
+        RequestService-->>RequestService: preparedRequestData
+    and Пошук зареєстрованого обладнання
+        RequestService->>EquipmentRepository: findByInventoryTag("INV-2048")
+        activate EquipmentRepository
+        EquipmentRepository-->>RequestService: equipmentFound(equipmentId)
+        deactivate EquipmentRepository
+    end
 
-    RequestService->>ServiceCaseRepository: createServiceCase(staffMemberId, equipmentId, subject, description, priority)
+    RequestService->>ServiceCaseRepository: createServiceCase(staffMemberId, equipmentId, preparedRequestData)
     activate ServiceCaseRepository
     ServiceCaseRepository-->>RequestService: serviceCaseCreated(caseNo, reported_at)
     deactivate ServiceCaseRepository
@@ -65,9 +71,9 @@ sequenceDiagram
 3. Працівник уводить тему, опис проблеми та пріоритет і надсилає форму.
 4. RequestUI передає ідентифікатор поточного заявника та дані звернення до RequestService.
 5. RequestService послідовно перевіряє тему, опис і пріоритет. Фрагмент loop показує повторення однакової операції для кожного обов'язкового поля.
-6. EquipmentRepository знаходить обладнання за інвентарним номером і повертає його ідентифікатор.
-7. ServiceCaseRepository зберігає одне нове звернення зі статусом New та повертає номер звернення й час подання.
-8. RequestService повертає результат до інтерфейсу, а RequestUI показує працівникові підтвердження.
+6. Після успішної перевірки RequestService запускає дві незалежні операції: підготовку даних нового звернення та пошук обладнання через EquipmentRepository. Ці операції виконуються паралельно.
+7. Після завершення обох операцій RequestService отримує підготовлені дані звернення та ідентифікатор знайденого обладнання.
+8. ServiceCaseRepository зберігає одне нове звернення зі статусом New та повертає номер звернення й час подання. Після цього RequestUI показує працівникові підтвердження.
 
 ## Відповідність моделі даних
 
@@ -85,4 +91,5 @@ sequenceDiagram
 - Пунктирні стрілки показують повернення результатів викликів.
 - Activation bars охоплюють період обробки запиту відповідним учасником.
 - Фрагмент loop використано для послідовної перевірки трьох обов'язкових полів.
+- Фрагмент par показує паралельну підготовку даних звернення та пошук обладнання. Обидві операції завершуються до створення ServiceCase.
 - Діаграма описує тільки успішний сценарій UC01-S01; відмови через порожній опис, відсутнє обладнання або порожню тему винесені в окремі діаграми.
