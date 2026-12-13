@@ -37,6 +37,7 @@ flowchart TD
 
     SEND_NOT_FOUND["RequestUI: Send Signal — EQUIPMENT_NOT_FOUND"]
     ACCEPT_NOT_FOUND["StaffMember: Accept Event — отримати повідомлення про відсутнє обладнання"]
+    EQUIPMENT_RESPONSE{"Працівник продовжує подання?"}
     CHANGE_EQUIPMENT["StaffMember: вибрати інше зареєстроване обладнання"]
     RETRY_EQUIPMENT{"Повторити подання?"}
     STOP_EQUIPMENT((Завершення: припинити подання))
@@ -64,7 +65,9 @@ flowchart TD
     FORK --> LOOKUP --> JOIN
     JOIN --> FOUND
 
-    FOUND -- "Ні" --> SEND_NOT_FOUND --> ACCEPT_NOT_FOUND --> CHANGE_EQUIPMENT --> RETRY_EQUIPMENT
+    FOUND -- "Ні" --> SEND_NOT_FOUND --> ACCEPT_NOT_FOUND --> EQUIPMENT_RESPONSE
+    EQUIPMENT_RESPONSE -- "Так" --> CHANGE_EQUIPMENT --> RETRY_EQUIPMENT
+    EQUIPMENT_RESPONSE -- "Ні, закрити форму або не продовжувати" --> STOP_EQUIPMENT
     RETRY_EQUIPMENT -- "Так" --> FILL
     RETRY_EQUIPMENT -- "Ні, припинити подання" --> STOP_EQUIPMENT
 
