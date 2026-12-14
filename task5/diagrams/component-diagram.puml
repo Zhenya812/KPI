@@ -18,15 +18,15 @@ actor "Технічний спеціаліст\n(SupportAgent)" as Agent
 
 package "CampusCare — межа системи" {
 
-  package "UI" {
+  package "UI" as UiLayer {
     component "CampusCare UI" as UI
   }
 
-  package "API / Backend" {
+  package "API / Backend" as ApiLayer {
     component "CampusCare API" as API
   }
 
-  package "Application Services" {
+  package "Application Services" as ServicesLayer {
     component "RequestService" as Request
     component "EquipmentService" as Equipment
     component "ServiceCaseService" as Cases
@@ -39,7 +39,7 @@ package "CampusCare — межа системи" {
     end note
   }
 
-  package "Data Access" {
+  package "Data Access" as DataLayer {
     component "EquipmentRepository" as EquipmentRepo
     component "ServiceCaseRepository" as CasesRepo
     component "ServiceLogRepository" as LogsRepo
@@ -110,7 +110,7 @@ note bottom of DB
 end note
 
 legend bottom
-  --  компонент надає інтерфейс
+  -- компонент надає інтерфейс
   ..> requires — потрібний інтерфейс або залежність
   Пунктирні залежності між сервісами
   та репозиторіями показують внутрішні зв'язки моноліту.
