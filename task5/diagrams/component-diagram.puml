@@ -48,14 +48,13 @@ package "CampusCare — межа системи" {
 
   database "CampusCare Database" as DB
 
-  ' Provided interfaces на межах логічних шарів
+  ' Provided interfaces
   interface "IRequestAPI" as IRequestAPI
-  interface "IRequestOperations" as IRequestOperations
-  interface "IEquipmentQueries" as IEquipmentQueries
-  interface "IServiceCaseQueries" as IServiceCaseQueries
-  interface "IServiceLogOperations" as IServiceLogOperations
+  interface "IRequest\nOperations" as IRequestOperations
+  interface "IEquipment\nQueries" as IEquipmentQueries
+  interface "IServiceCase\nQueries" as IServiceCaseQueries
+  interface "IServiceLog\nOperations" as IServiceLogOperations
 
-  ' Компоненти надають інтерфейси
   API - IRequestAPI
   Request - IRequestOperations
   Equipment - IEquipmentQueries
@@ -63,11 +62,11 @@ package "CampusCare — межа системи" {
   Logs - IServiceLogOperations
 
   ' Required interfaces
-  UI ..> IRequestAPI : requires
-  API ..> IRequestOperations : requires
-  API ..> IEquipmentQueries : requires
-  API ..> IServiceCaseQueries : requires
-  API ..> IServiceLogOperations : requires
+  UI ..> IRequestAPI
+  API ..> IRequestOperations
+  API ..> IEquipmentQueries
+  API ..> IServiceCaseQueries
+  API ..> IServiceLogOperations
 
   note right of API
     Внутрішній логічний шар між UI
@@ -79,27 +78,26 @@ package "CampusCare — межа системи" {
   end note
 
   ' Залежності сервісів від репозиторіїв
-  ' Усередині моноліту показані пунктирними стрілками
-  Request ..> EquipmentRepo : UC-01: пошук обладнання
-  Request ..> CasesRepo : UC-01: створення звернення
+  Request ..> EquipmentRepo
+  Request ..> CasesRepo
 
-  Equipment ..> EquipmentRepo : UC-07: пошук обладнання
+  Equipment ..> EquipmentRepo
 
-  Cases ..> CasesRepo : UC-02–UC-05
-  Cases ..> LogsRepo : дані журналу робіт
-  Cases ..> AgentRepo : дані спеціаліста
+  Cases ..> CasesRepo
+  Cases ..> LogsRepo
+  Cases ..> AgentRepo
 
-  Logs ..> LogsRepo : UC-06: створення запису
-  Logs ..> AgentRepo : автор запису
+  Logs ..> LogsRepo
+  Logs ..> AgentRepo
 
-  ' Репозиторії працюють зі спільною логічною БД
-  EquipmentRepo ..> DB : читання Equipment, OrgUnit
-  CasesRepo ..> DB : читання / створення ServiceCase
-  LogsRepo ..> DB : читання / створення ServiceLog
-  AgentRepo ..> DB : читання SupportAgent
+  ' Репозиторії залежать від логічної бази даних
+  EquipmentRepo ..> DB
+  CasesRepo ..> DB
+  LogsRepo ..> DB
+  AgentRepo ..> DB
 }
 
-' Зовнішні актори працюють через UI
+' Зовнішні актори
 Staff --> UI
 Agent --> UI
 
@@ -111,9 +109,9 @@ end note
 
 legend bottom
   -- компонент надає інтерфейс
-  ..> requires — потрібний інтерфейс або залежність
+  ..> — required-залежність або внутрішня залежність
   Пунктирні залежності між сервісами
-  та репозиторіями показують внутрішні зв'язки моноліту.
+  та репозиторіями показують зв'язки моноліту.
   Усі компоненти всередині рамки належать CampusCare.
   Зовнішні інтеграції не визначені попередніми вимогами.
 endlegend
