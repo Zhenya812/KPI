@@ -24,6 +24,7 @@ CampusCare призначена для подання звернень про н
 | EquipmentRepository | Читає дані Equipment та пов'язаного OrgUnit. |
 | ServiceCaseRepository | Створює та читає ServiceCase разом із пов'язаними даними. |
 | ServiceLogRepository | Створює та читає записи ServiceLog. |
+| SupportAgentRepository | Забезпечує доступ до даних SupportAgent для операцій із призначенням спеціаліста та записами про виконані роботи. |
 | CampusCare Database | Зберігає шість сутностей ER-моделі: OrgUnit, StaffMember, Equipment, ServiceCase, SupportAgent і ServiceLog. |
 
 ## 4. Інтерфейси та залежності
